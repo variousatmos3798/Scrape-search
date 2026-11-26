@@ -1,0 +1,9 @@
+{
+  "name": "council",
+  "version": "0.1.0",
+  "description": "Make different AI models debate to get more accurate answers.",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}

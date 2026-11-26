@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Council</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Council</h1>
+    <p class="tag">Different AIs answer, attack, and fix each other's answers.</p>
+    <nav>
+      <button class="tab active" data-tab="ask">Ask</button>
+      <button class="tab" data-tab="models">Models</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="tab-ask">
+      <label for="question">Your question</label>
+      <textarea id="question" rows="4" placeholder="Example: Should I refinance my mortgage at 6.1% if I plan to move in 4 years?"></textarea>
+
+      <div class="row">
+        <div>
+          <label>Method</label>
+          <div class="seg" id="mode">
+            <button data-mode="adversarial" class="active">Adversarial debate</button>
+            <button data-mode="townhall">Town hall</button>
+          </div>
+        </div>
+        <div>
+          <label for="rounds">Rounds of critique</label>
+          <select id="rounds"><option>1</option><option selected>2</option><option>3</option></select>
+        </div>
+      </div>
+
+      <p class="help" id="mode-help"></p>
+
+      <div id="adv-roles" class="roles">
+        <div><label>Answers first</label><select id="proposer"></select></div>
+        <div><label>Attacks the answer</label><select id="critic"></select></div>
+        <div><label>Judges the result</label><select id="judge"></select></div>
+      </div>
+
+      <div id="th-roles" class="roles hidden">
+        <div class="wide"><label>Panel (pick 2 or more)</label><div id="panel" class="checks"></div></div>
+        <div><label>Moderator</label><select id="moderator"></select></div>
+      </div>
+
+      <div class="actions">
+        <button id="run" class="primary">Start debate</button>
+        <span id="status"></span>
+      </div>
+
+      <div id="final" class="hidden"></div>
+      <div id="steps"></div>
+      <div class="actions hidden" id="export-row">
+        <button id="copy">Copy full debate</button>
+      </div>
+    </section>
+
+    <section id="tab-models" class="hidden">
+      <p class="help">
+        <b>ChatGPT subscription</b> works through the free <code>codex</code> app.
+        <b>Claude subscription</b> works through the free <code>claude</code> app.
+        Sign in to each once (see README). Any <b>OpenAI-compatible API</b> also works
+        (OpenRouter, Groq, Ollama, Gemini, etc.).
+      </p>
+      <div id="model-list"></div>
+      <div class="actions">
+        <button id="add-model">+ Add OpenAI-compatible API</button>
+        <button id="save-models" class="primary">Save</button>
+        <span id="model-status"></span>
+      </div>
+    </section>
+  </main>
+
+  <template id="model-tpl">
+    <div class="model">
+      <div class="grid">
+        <div><label>Name</label><input data-f="name" /></div>
+        <div><label>Type</label>
+          <select data-f="type">
+            <option value="codex-cli">ChatGPT subscription (codex)</option>
+            <option value="claude-cli">Claude subscription (claude)</option>
+            <option value="openai">OpenAI-compatible API</option>
+          </select>
+        </div>
+        <div><label>Model <span class="opt">(optional for subscriptions)</span></label><input data-f="model" placeholder="e.g. gpt-5, opus, llama-3.3-70b" /></div>
+        <div class="api"><label>Base URL</label><input data-f="baseUrl" placeholder="https://openrouter.ai/api/v1" /></div>
+        <div class="api"><label>API key</label><input data-f="apiKey" type="password" placeholder="sk-..." /></div>
+      </div>
+      <div class="actions">
+        <button data-act="test">Test</button>
+        <button data-act="remove" class="danger">Remove</button>
+        <span data-f="result" class="result"></span>
+      </div>
+    </div>
+  </template>
+
+  <script src="debate.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
